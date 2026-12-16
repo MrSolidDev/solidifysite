@@ -5,13 +5,6 @@ import { useApiResource } from '@/composables/useApiResource'
 import { listDossiers } from '@/services/dossiers'
 import type { DossierKind, PublicDossier } from '@/types/content'
 
-const props = withDefaults(defineProps<{
-  /** Nivel del título de cada tarjeta, según la página donde se muestra. */
-  heading?: 'h2' | 'h3'
-  /** Muestra solo los primeros y enlaza al resto; sin límite se muestran los filtros. */
-  limit?: number
-}>(), { heading: 'h2', limit: undefined })
-
 const { data: dossiers, loading, error, reload } = useApiResource(listDossiers)
 
 type Filter = { id: string; label: string; match: (dossier: PublicDossier) => boolean }
@@ -31,7 +24,6 @@ const filters = computed<Filter[]>(() => {
 })
 const visible = computed(() => {
   const items = dossiers.value ?? []
-  if (props.limit) return items.slice(0, props.limit)
   const filter = filters.value.find((option) => option.id === activeId.value)
   return filter ? items.filter(filter.match) : items
 })
@@ -41,7 +33,7 @@ const visible = computed(() => {
   <div v-if="loading" class="glass-card h-[28rem] animate-pulse rounded-3xl lg:h-[26rem]" role="status" aria-label="Cargando trabajos"></div>
   <div v-else-if="error" class="glass-card rounded-3xl p-8 text-center"><p class="text-white/75">{{ error }}</p><button class="mt-5 text-sm font-semibold text-accent" @click="reload">Intentar de nuevo</button></div>
   <div v-else-if="dossiers?.length">
-    <div v-if="!limit && filters.length" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar trabajos">
+    <div v-if="filters.length" class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar trabajos">
       <button
         v-for="filter in filters"
         :key="filter.id"
@@ -52,9 +44,8 @@ const visible = computed(() => {
       >{{ filter.label }}</button>
     </div>
     <div class="grid gap-6" :class="{ 'md:grid-cols-2': dossiers.length > 1 }">
-      <WorkCard v-for="dossier in visible" :key="dossier.slug" :dossier="dossier" :heading="heading" :wide="dossiers.length === 1" />
+      <WorkCard v-for="dossier in visible" :key="dossier.slug" :dossier="dossier" :wide="dossiers.length === 1" />
     </div>
-    <RouterLink v-if="limit && dossiers.length > limit" :to="{ name: 'work' }" class="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-accent">Ver los {{ dossiers.length }} trabajos <i class="pi pi-arrow-right"></i></RouterLink>
   </div>
   <p v-else class="muted">Próximamente publicaremos nuestros trabajos.</p>
 </template>

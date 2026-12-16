@@ -8,7 +8,7 @@ import type { PublicDossier } from '@/types/content'
  * celular que ya trae el dossier (a su alto natural) en pantallas angostas.
  * El marco no ejecuta código; el sitio lo controla desde fuera porque comparte origen.
  */
-const props = defineProps<{ dossier: PublicDossier }>()
+const props = withDefaults(defineProps<{ dossier: PublicDossier; start?: number }>(), { start: 0 })
 
 const SLIDE_WIDTH = 1280
 const SLIDE_HEIGHT = 720
@@ -19,7 +19,7 @@ const root = ref<HTMLElement | null>(null)
 const stage = ref<HTMLElement | null>(null)
 const strip = ref<HTMLElement | null>(null)
 const frame = ref<HTMLIFrameElement | null>(null)
-const current = ref(0)
+const current = ref(Math.min(Math.max(props.start, 0), props.dossier.slides.length - 1))
 const ready = ref(false)
 const fullscreen = ref(false)
 const stageSize = ref({ width: 0, height: 0 })
@@ -116,8 +116,10 @@ onBeforeUnmount(() => {
     <div
       ref="stage"
       class="relative overflow-hidden bg-deep"
-      :class="[fullscreen ? 'min-h-0 flex-1' : 'rounded-2xl border border-white/10', slidesMode && !fullscreen ? 'aspect-video' : '']"
+      :class="[fullscreen ? 'min-h-0 flex-1' : 'rounded-2xl border border-white/10', (slidesMode || !ready) && !fullscreen ? 'aspect-video' : '']"
+      :style="{ viewTransitionName: `dossier-${dossier.slug}` }"
     >
+      <img v-if="!ready" :src="current ? dossier.slides[current]?.thumb_url : dossier.cover_url" alt="" class="absolute inset-0 size-full object-cover" />
       <iframe
         ref="frame"
         :src="dossier.entry_url"

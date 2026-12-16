@@ -16,6 +16,8 @@ const next = computed(() => {
   const items = dossiers.value ?? []
   return items.length > 1 && index.value >= 0 ? items[(index.value + 1) % items.length] : undefined
 })
+/** Lámina inicial (?lamina=4), para abrir o compartir una parte concreta. */
+const start = computed(() => (Number.parseInt(String(route.query.lamina), 10) || 1) - 1)
 usePageTitle(() => dossier.value?.name)
 </script>
 
@@ -40,7 +42,7 @@ usePageTitle(() => dossier.value?.name)
             </div>
           </div>
 
-          <DossierViewer :key="dossier.slug" :dossier="dossier" />
+          <DossierViewer :key="dossier.slug" :dossier="dossier" :start="start" />
 
           <div class="mt-10 grid gap-8 border-t border-white/8 pt-8 md:grid-cols-[1.4fr_1fr]">
             <p class="muted text-lg leading-8">{{ dossier.description }}</p>
