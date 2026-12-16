@@ -7,19 +7,19 @@ const open = ref(false)
 const route = useRoute()
 const links: Array<{ label: string; description: string; to: RouteLocationRaw; active: () => boolean }> = [
   {
-    label: 'Soluciones',
-    description: 'Qué hacemos y cómo podemos ayudarte',
-    to: { name: 'home', hash: '#soluciones' },
-    active: () => route.name === 'home' && ['#soluciones', '#servicios'].includes(route.hash),
+    label: 'Trabajo',
+    description: 'Lo que ya construimos',
+    to: { name: 'work' },
+    active: () => ['work', 'work-detail'].includes(String(route.name)),
   },
   {
-    label: 'Productos',
-    description: 'Catálogo de productos Solidify',
-    to: { name: 'projects' },
-    active: () => ['projects', 'project-detail'].includes(String(route.name)),
+    label: 'Servicios',
+    description: 'Lo que hacemos por tu operación',
+    to: { name: 'home', hash: '#servicios' },
+    active: () => route.name === 'home' && route.hash === '#servicios',
   },
   {
-    label: 'Nosotros',
+    label: 'Empresa',
     description: 'Conoce a Solidify',
     to: { name: 'home', hash: '#empresa' },
     active: () => route.name === 'home' && route.hash === '#empresa',

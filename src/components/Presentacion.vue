@@ -1,11 +1,5 @@
 <script setup lang="ts">
 import BrandMark from '@/components/brand/BrandMark.vue'
-
-const capabilities = [
-  { icon: 'pi pi-code', title: 'Producto digital', text: 'De la idea a producción' },
-  { icon: 'pi pi-link', title: 'Integración empresarial', text: 'SAP, AWS, APIs y datos' },
-  { icon: 'pi pi-sparkles', title: 'Experiencia interactiva', text: 'Software, contenido y sensores' },
-]
 </script>
 
 <template>
@@ -21,7 +15,7 @@ const capabilities = [
           Solidify diseña software empresarial, integraciones y experiencias interactivas que conectan personas, información y operación.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <RouterLink :to="{ name: 'projects' }" class="rounded-full bg-accent px-6 py-3.5 text-center font-semibold text-night transition hover:-translate-y-0.5 hover:bg-accent-soft">Explorar productos <i class="pi pi-arrow-up-right ml-2 text-sm"></i></RouterLink>
+          <RouterLink :to="{ name: 'work' }" class="rounded-full bg-accent px-6 py-3.5 text-center font-semibold text-night transition hover:-translate-y-0.5 hover:bg-accent-soft">Ver trabajo <i class="pi pi-arrow-right ml-2 text-sm"></i></RouterLink>
           <RouterLink :to="{ name: 'home', hash: '#servicios' }" class="rounded-full border border-white/15 px-6 py-3.5 text-center font-medium transition hover:border-white/35 hover:bg-white/5">Ver servicios</RouterLink>
         </div>
       </div>
@@ -33,12 +27,5 @@ const capabilities = [
         <BrandMark class="relative w-[82%]" />
       </div>
     </div>
-
-    <ul class="glass-card mt-16 grid gap-6 rounded-3xl p-7 sm:p-8 md:grid-cols-3">
-      <li v-for="item in capabilities" :key="item.title" class="flex items-center gap-4">
-        <span class="grid size-12 shrink-0 place-items-center rounded-xl bg-orchid/15 text-orchid"><i :class="item.icon"></i></span>
-        <div><b class="block font-semibold">{{ item.title }}</b><small class="muted text-sm">{{ item.text }}</small></div>
-      </li>
-    </ul>
   </section>
 </template>

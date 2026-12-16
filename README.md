@@ -4,11 +4,11 @@ Sitio público de Solidify construido con Vue 3, TypeScript, Vite y Vue Router.
 
 ## Rutas
 
-- `/`: landing principal (secciones de soluciones y servicios desde `src/data/siteContent.ts`).
-- `/projects`: catálogo de productos (API).
-- `/projects/:slug`: detalle de producto con su presentación (dossier) publicada.
+- `/`: landing principal (trabajo desde la API de dossiers; servicios y proceso desde `src/data/siteContent.ts`).
+- `/trabajo`: galería de dossiers publicados, con filtros por tipo y etiqueta.
+- `/trabajo/:slug`: presentación completa en el visor del sitio y descarga en PDF.
 - `/admin`: CMS de productos y dossiers.
-- `/case-studies` y `/case-studies/:slug`: retiradas; redirigen a `/projects`.
+- `/projects` y `/case-studies`: direcciones anteriores; redirigen a `/trabajo`.
 
 ## Dossiers
 
