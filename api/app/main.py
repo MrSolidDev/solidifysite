@@ -4,7 +4,7 @@ from sqlalchemy import text
 
 from app.config import get_settings
 from app.database import engine
-from app.routes import admin, auth, public
+from app.routes import admin, auth, dossiers, public
 
 settings = get_settings()
 app = FastAPI(title=settings.app_name, version="0.1.0")
@@ -20,6 +20,8 @@ app.add_middleware(
 app.include_router(public.router, prefix="/api", tags=["public"])
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
 app.include_router(admin.router, prefix="/api/admin", tags=["admin"])
+app.include_router(dossiers.public_router, prefix="/api", tags=["dossiers"])
+app.include_router(dossiers.admin_router, prefix="/api/admin", tags=["dossiers"])
 
 
 @app.get("/health/live", tags=["health"])

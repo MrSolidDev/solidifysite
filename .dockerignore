@@ -7,3 +7,7 @@ api/.venv
 api/**/__pycache__
 api/.pytest_cache
 
+dist-dossiers
+dossiers
+tools
+.brand-canvas

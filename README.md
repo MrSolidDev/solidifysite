@@ -4,14 +4,17 @@ Sitio público de Solidify construido con Vue 3, TypeScript, Vite y Vue Router.
 
 ## Rutas
 
-- `/`: landing principal.
-- `/projects`: catálogo de productos.
-- `/projects/:slug`: detalle de producto.
-- `/case-studies`: catálogo de casos de éxito.
-- `/case-studies/:slug`: detalle de caso.
-- `/admin`: reservada para el CMS; permanecerá protegida hasta incorporar autenticación.
+- `/`: landing principal (secciones de soluciones y servicios desde `src/data/siteContent.ts`).
+- `/projects`: catálogo de productos (API).
+- `/projects/:slug`: detalle de producto con su presentación (dossier) publicada.
+- `/admin`: CMS de productos y dossiers.
+- `/case-studies` y `/case-studies/:slug`: retiradas; redirigen a `/projects`.
 
-El contenido continúa en `src/data/siteContent.ts`. En la siguiente fase, los componentes podrán conservarse y reemplazar esta fuente por un servicio HTTP.
+## Dossiers
+
+La presentación de cada producto o caso es un **dossier**: un HTML de láminas que se empaqueta con
+`npm run dossier:pack` y se sube desde `/admin` → Dossiers. El formato, el flujo y las reglas están en
+[`dossiers/README.md`](dossiers/README.md).
 
 ## Despliegue con Nginx
 
@@ -25,7 +28,9 @@ location / {
 
 Hay una configuración de referencia en `infra/nginx/solidify.conf.example`. Debe adaptarse al dominio, certificado y ubicación utilizados en el VPS.
 
-El proxy Nginx del VPS y el Nginx del contenedor aceptan solicitudes de hasta 10 MB. La API valida por separado que cada imagen no exceda 8 MB. Después de cambiar la configuración del VPS se debe validar y recargar Nginx con `sudo nginx -t && sudo systemctl reload nginx`.
+El proxy Nginx del VPS y el Nginx del contenedor aceptan solicitudes de hasta 1 MB, salvo la carga de dossiers (`/api/admin/dossiers/upload`), que admite hasta 64 MB. **Ambos límites deben coincidir**: si el VPS conserva un límite menor, los paquetes grandes se rechazan antes de llegar a la API. Después de cambiar la configuración del VPS se debe validar y recargar Nginx con `sudo nginx -t && sudo systemctl reload nginx`.
+
+Los dossiers se sirven en `/uploads/dossiers/` con una política de seguridad de contenido que impide ejecutar código y con caché permanente (cada versión vive en una carpeta que nunca cambia).
 
 ## API de contenido
 
@@ -34,14 +39,12 @@ El backend está en `api/` y expone documentación interactiva en `/docs`.
 1. Copiar `.env.example` como `.env` y reemplazar todos los secretos.
 2. Iniciar PostgreSQL y el API con `docker compose up -d --build`.
 3. Compose aplicará automáticamente las migraciones antes de iniciar el API.
-4. Cargar los productos iniciales con `docker compose exec api python -m scripts.seed`.
+4. Cargar los productos iniciales con `docker compose exec api python -m scripts.seed`. El seed solo actúa sobre una base sin productos: nunca modifica lo que se administra desde `/admin`.
 
 Endpoints públicos:
 
-- `GET /api/projects`
-- `GET /api/projects/:slug`
-- `GET /api/case-studies`
-- `GET /api/case-studies/:slug`
+- `GET /api/projects` y `GET /api/projects/:slug` (incluyen el dossier publicado del producto)
+- `GET /api/dossiers?kind=producto|caso` y `GET /api/dossiers/:slug`
 - `GET /api/technologies`
 
 ## Panel administrativo
@@ -50,13 +53,13 @@ El CMS está disponible en `/admin`. Utiliza sesiones opacas almacenadas en Post
 
 Con `.env.example`, las credenciales exclusivamente locales son `admin@solidify.local` y `change-me-locally`.
 
-En producción es obligatorio establecer `SOLIDIFY_ENVIRONMENT=production` y cambiar `SOLIDIFY_ADMIN_PASSWORD` antes del despliegue. El panel permite administrar productos, tecnologías, imágenes y múltiples casos de éxito opcionales asociados a cada producto.
+En producción es obligatorio establecer `SOLIDIFY_ENVIRONMENT=production` y cambiar `SOLIDIFY_ADMIN_PASSWORD` antes del despliegue. El panel tiene dos pestañas: **Productos** (datos del catálogo y tecnologías) y **Dossiers** (subir paquetes, revisar el reporte de validación, vista previa, historial de versiones, publicar, restaurar y despublicar).
 
 El frontend consume `/api` por defecto. Durante `npm run dev`, Vite envía esas solicitudes a `http://127.0.0.1:8000`. Si el API vive en otro origen puede definirse `VITE_API_BASE_URL`, aunque en producción se recomienda conservar `/api` detrás de Nginx para evitar CORS adicional.
 
 ## Despliegue automático
 
-El workflow de GitHub Actions construye las imágenes `web` y `api`, levanta PostgreSQL, aplica migraciones, ejecuta el seed idempotente y valida el frontend y `/api/projects` a través del contenedor web. Antes del primer despliegue se debe crear manualmente `/opt/apps/solidifysite/.env` y aplicar en Nginx el proxy incluido en la configuración de referencia.
+El workflow de GitHub Actions construye las imágenes `web` y `api`, levanta PostgreSQL, aplica migraciones, ejecuta el seed (solo actúa en una base vacía) y valida el frontend, `/api/projects` y `/api/dossiers` a través del contenedor web. Antes del primer despliegue se debe crear manualmente `/opt/apps/solidifysite/.env` y aplicar en Nginx el proxy incluido en la configuración de referencia (`infra/nginx/solidify.conf.example`), incluido el bloque de carga de dossiers.
 
 Para pruebas locales del backend:
 
@@ -98,43 +101,13 @@ Para apagar los contenedores sin borrar la base de datos local:
 npm run local:stop
 ```
 
-This template should help get you started developing with Vue 3 in Vite.
+## Identidad de marca
 
-## Recommended IDE Setup
+La identidad visual ("Aurora técnica") vive en dos lugares:
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd) 
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Type Support for `.vue` Imports in TS
-
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+- **Tokens** en `src/App.vue` (`@theme` de Tailwind): colores `night`, `deep`, `surface`, `fg`, `muted`, `accent` (cian), `glow` (fucsia), `orchid`, `violet` y las fuentes `font-sans` (Inter) y `font-display` (Space Grotesk). El color primario de PrimeVue se define en `src/main.ts`.
+- **Logo**: el lobo facetado se genera desde `tools/brand/build_brand.py`, que escribe `src/assets/brand/*.svg`, `public/favicon.svg` y `src/components/brand/BrandMark.vue`. Para modificar el lobo, editar la geometría del script y ejecutar:
 
 ```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
+python tools/brand/build_brand.py
 ```

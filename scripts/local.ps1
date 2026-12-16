@@ -78,11 +78,10 @@ function Test-Runtime {
     $WebBaseUrl = "http://$WebAddress"
     $HomeResponse = Invoke-WebRequest -Uri "$WebBaseUrl/" -TimeoutSec 5 -UseBasicParsing
     $Projects = Invoke-RestMethod -Uri "$WebBaseUrl/api/projects" -TimeoutSec 5
-    $Cases = Invoke-RestMethod -Uri "$WebBaseUrl/api/case-studies" -TimeoutSec 5
+    $Dossiers = Invoke-RestMethod -Uri "$WebBaseUrl/api/dossiers" -TimeoutSec 5
     if ($HomeResponse.StatusCode -ne 200) { throw 'El frontend no devolvio HTTP 200.' }
     if (@($Projects).Count -lt 1) { throw 'El API no devolvio proyectos publicados.' }
-    if (@($Cases).Count -lt 1) { throw 'El API no devolvio casos publicados.' }
-    Write-Host "Validacion correcta: frontend, $(@($Projects).Count) proyectos y $(@($Cases).Count) casos." -ForegroundColor Green
+    Write-Host "Validacion correcta: frontend, $(@($Projects).Count) productos y $(@($Dossiers).Count) dossiers publicados." -ForegroundColor Green
 }
 
 Assert-Command 'docker'

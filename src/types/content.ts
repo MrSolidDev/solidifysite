@@ -7,21 +7,14 @@ export type Technology = {
   icon: string | null
 }
 
-export type ProjectMedia = {
-  id: string
-  project_id: string
-  type: 'image' | 'video' | 'demo'
-  url: string
-  alt: string
-  sort_order: number
-}
-
-export type CaseStudySummary = {
-  id: string
+/** Presentación publicada (dossier) ligada a un producto. */
+export type ProjectDossier = {
   slug: string
-  title: string
-  challenge: string
-  results: string
+  kind: DossierKind
+  cover_url: string
+  entry_url: string
+  pdf_url: string
+  slide_count: number
 }
 
 export type Project = {
@@ -30,7 +23,6 @@ export type Project = {
   name: string
   tagline: string | null
   short_description: string | null
-  full_description: string | null
   status: string | null
   project_url: string | null
   repository_url: string | null
@@ -40,24 +32,66 @@ export type Project = {
   created_at: string
   updated_at: string
   technologies: Technology[]
-  media: ProjectMedia[]
-  case_studies: CaseStudySummary[]
+  dossier: ProjectDossier | null
 }
 
-export type ProjectSummary = Pick<Project, 'id' | 'slug' | 'name' | 'tagline' | 'technologies'>
+export type DossierKind = 'producto' | 'caso'
 
-export type CaseStudy = {
-  id: string
-  project_id: string
-  slug: string
+export type DossierSlide = {
+  index: number
   title: string
-  challenge: string
-  solution: string
-  architecture: string | null
-  results: string
-  publication_status: PublicationStatus
+  thumb_url: string
+}
+
+export type DossierVersion = {
+  id: string
+  number: number
+  name: string
+  tagline: string
+  note: string | null
+  slide_count: number
+  size_bytes: number
+  source_hash: string
+  warnings: string[]
+  uploaded_by: string | null
+  created_at: string
+  is_published: boolean
+  entry_url: string
+  pdf_url: string
+  cover_url: string
+  slides: DossierSlide[]
+}
+
+export type Dossier = {
+  id: string
+  slug: string
+  kind: DossierKind
+  name: string
+  tagline: string
+  accent: string | null
+  cover_url: string | null
+  project_id: string | null
+  project_slug: string | null
+  featured: boolean
+  sort_order: number
+  published_version_id: string | null
+  published_version_number: number | null
   published_at: string | null
   created_at: string
   updated_at: string
-  project: ProjectSummary
+  versions: DossierVersion[]
+}
+
+export type DossierUploadResult = {
+  created: boolean
+  published: boolean
+  version: DossierVersion
+  dossier: Dossier
+}
+
+/** Rechazo del servidor al validar un paquete (HTTP 422). */
+export type DossierValidationError = {
+  message: string
+  errors: string[]
+  warnings: string[]
 }

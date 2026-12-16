@@ -4,6 +4,8 @@ export class ApiError extends Error {
   constructor(
     message: string,
     public readonly status: number,
+    /** Cuerpo de `detail` cuando el servidor devuelve un objeto (por ejemplo, el reporte de validación de un dossier). */
+    public readonly detail?: unknown,
   ) {
     super(message)
     this.name = 'ApiError'
@@ -30,14 +32,17 @@ export async function apiRequest<T>(path: string, options: RequestInit = {}): Pr
   const response = await fetch(`${API_BASE_URL}${path}`, { ...options, headers, credentials: 'include' })
 
   if (!response.ok) {
-    let message = 'No fue posible consultar el contenido.'
+    let message = response.status === 413 ? 'El archivo es demasiado grande.' : 'No fue posible consultar el contenido.'
+    let detail: unknown
     try {
-      const body = await response.json() as { detail?: string }
-      if (body.detail) message = body.detail
+      const body = await response.json() as { detail?: unknown }
+      detail = body.detail
+      if (typeof detail === 'string') message = detail
+      else if (detail && typeof detail === 'object' && 'message' in detail && typeof detail.message === 'string') message = detail.message
     } catch {
       // La respuesta puede no contener JSON, por ejemplo ante un error del proxy.
     }
-    throw new ApiError(message, response.status)
+    throw new ApiError(message, response.status, detail)
   }
 
   if (response.status === 204) return undefined as T

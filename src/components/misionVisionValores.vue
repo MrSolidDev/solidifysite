@@ -3,7 +3,7 @@ import { processSteps } from '@/data/siteContent'
 </script>
 
 <template>
-  <section class="section-space border-y border-white/6 bg-[#0c1415]">
+  <section class="section-space border-y border-white/6 bg-deep">
     <div class="section-wrap">
       <div class="grid gap-8 lg:grid-cols-[.75fr_1.25fr]">
         <div>
@@ -13,8 +13,8 @@ import { processSteps } from '@/data/siteContent'
         </div>
 
         <ol class="grid gap-px overflow-hidden rounded-3xl bg-white/10 sm:grid-cols-2">
-          <li v-for="step in processSteps" :key="step.number" class="bg-[#10191a] p-7 sm:p-8">
-            <span class="text-sm font-semibold text-orange-300">{{ step.number }}</span>
+          <li v-for="step in processSteps" :key="step.number" class="bg-surface p-7 sm:p-8">
+            <span class="text-sm font-semibold text-accent">{{ step.number }}</span>
             <h3 class="mt-8 text-xl font-semibold">{{ step.title }}</h3>
             <p class="muted mt-3 text-sm leading-6">{{ step.text }}</p>
           </li>

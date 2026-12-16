@@ -4,7 +4,6 @@ def project_payload(publication_status: str = "draft") -> dict:
         "name": "DUIT",
         "tagline": "Producto de prueba",
         "short_description": "Descripción corta",
-        "full_description": "Descripción completa",
         "status": "Activo",
         "featured": True,
         "publication_status": publication_status,
@@ -54,43 +53,11 @@ def test_duplicate_slug_returns_conflict(admin_client):
     assert client.post("/api/admin/projects", json=project_payload(), headers=headers).status_code == 409
 
 
-def test_published_case_study_includes_project(admin_client):
-    client, headers = admin_client
-    project = client.post("/api/admin/projects", json=project_payload("published"), headers=headers).json()
-    response = client.post(
-        "/api/admin/case-studies",
-        headers=headers,
-        json={
-            "project_id": project["id"],
-            "slug": "duit-case",
-            "title": "Caso DUIT",
-            "challenge": "Un reto concreto",
-            "solution": "Una solución concreta",
-            "results": "Un resultado medible",
-            "publication_status": "published",
-        },
-    )
-    assert response.status_code == 201
-    public = client.get("/api/case-studies/duit-case")
-    assert public.status_code == 200
-    assert public.json()["project"]["name"] == "DUIT"
-    product = client.get("/api/projects/duit")
-    assert product.status_code == 200
-    assert product.json()["case_studies"][0]["slug"] == "duit-case"
+def test_case_study_endpoints_were_removed(client):
+    assert client.get("/api/case-studies").status_code == 404
 
-    second = client.post(
-        "/api/admin/case-studies",
-        headers=headers,
-        json={
-            "project_id": project["id"],
-            "slug": "duit-case-two",
-            "title": "Segundo caso DUIT",
-            "challenge": "Otro reto",
-            "solution": "Otra solución",
-            "results": "Otro resultado",
-            "publication_status": "published",
-        },
-    )
-    assert second.status_code == 201
-    product = client.get("/api/projects/duit")
-    assert len(product.json()["case_studies"]) == 2
+
+def test_project_has_no_dossier_until_one_is_published(admin_client):
+    client, headers = admin_client
+    client.post("/api/admin/projects", json=project_payload("published"), headers=headers)
+    assert client.get("/api/projects/duit").json()["dossier"] is None
