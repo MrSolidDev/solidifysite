@@ -124,7 +124,7 @@ onMounted(() => load().catch((reason) => fail(reason, 'No fue posible cargar los
           <div class="min-w-0 flex-1">
             <p class="text-sm font-semibold">Presentación</p>
             <p v-if="selected.dossier" class="mt-1 text-sm text-white/55">Publicada · {{ selected.dossier.slide_count }} láminas</p>
-            <p v-else class="mt-1 text-sm text-white/55">Sin presentación publicada. Sube su paquete en la pestaña Dossiers; se liga solo si usa el mismo slug ({{ selected.slug }}).</p>
+            <p v-else class="mt-1 text-sm text-white/55">Sin presentación publicada: no aparece en el catálogo del sitio. Sube su paquete en la pestaña Dossiers; se liga solo si usa el mismo slug ({{ selected.slug }}).</p>
           </div>
           <a v-if="selected.dossier" :href="selected.dossier.entry_url" target="_blank" rel="noopener" class="text-sm text-accent">Ver <i class="pi pi-external-link ml-1 text-xs"></i></a>
           <button class="rounded-xl border border-white/15 px-4 py-2 text-sm" @click="emit('openDossiers')">Ir a Dossiers</button>

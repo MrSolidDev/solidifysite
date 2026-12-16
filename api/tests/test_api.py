@@ -61,3 +61,4 @@ def test_project_has_no_dossier_until_one_is_published(admin_client):
     client, headers = admin_client
     client.post("/api/admin/projects", json=project_payload("published"), headers=headers)
     assert client.get("/api/projects/duit").json()["dossier"] is None
+    assert client.get("/api/projects").json() == []

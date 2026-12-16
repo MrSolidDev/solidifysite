@@ -36,7 +36,8 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; min-width: 320px; background: var(--color-night); }
-a { color: inherit; text-decoration: none; }
+/* En la capa base para que las utilidades de color (text-night, text-accent) sí apliquen a los enlaces. */
+@layer base { a { color: inherit; text-decoration: none; } }
 button, a { -webkit-tap-highlight-color: transparent; }
 h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
 

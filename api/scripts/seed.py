@@ -21,24 +21,6 @@ PROJECTS = [
         "featured": True,
         "technologies": ["Vue 3", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
     },
-    {
-        "slug": "ollin-pulse",
-        "name": "Ollin Pulse",
-        "tagline": "Concursos interactivos para eventos en vivo",
-        "short_description": "Software para producir concursos por equipos con control centralizado, pantalla pública y puntuación automatizada.",
-        "status": "Producto disponible",
-        "featured": True,
-        "technologies": ["Vue 3", "TypeScript", "Node.js"],
-    },
-    {
-        "slug": "ollin-media",
-        "name": "Ollin Media",
-        "tagline": "Contenido digital administrado desde un solo lugar",
-        "short_description": "Plataforma para administrar, programar, distribuir y monitorear contenido en redes de pantallas.",
-        "status": "Producto disponible",
-        "featured": True,
-        "technologies": ["Vue 3", "TypeScript", "AWS"],
-    },
 ]
 
 

@@ -13,7 +13,7 @@ const name = nameAt === -1 ? null : args.splice(nameAt, 2)[1]
 const slug = args[0]
 
 if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) {
-  console.error('Uso: npm run dossier:new -- <slug> [--name "Nombre visible"]\nEl slug solo admite minúsculas, números y guiones (ej. ollin-pulse).')
+  console.error('Uso: npm run dossier:new -- <slug> [--name "Nombre visible"]\nEl slug solo admite minúsculas, números y guiones (ej. mi-producto).')
   process.exit(2)
 }
 const target = join(ROOT, 'dossiers', slug)
