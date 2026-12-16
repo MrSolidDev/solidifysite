@@ -23,9 +23,9 @@ import bryan from '@/assets/bryanr.jpeg'
           <p>Trabajamos con una red flexible de especialistas según el alcance. Esto permite formar el equipo correcto sin agregar estructura innecesaria al proyecto.</p>
         </div>
         <div class="mt-8 grid gap-4 sm:grid-cols-3">
-          <div class="border-l border-orange-300/60 pl-4"><b class="block text-lg">Negocio</b><span class="text-xs text-white/45">Entender antes de construir</span></div>
+          <div class="border-l border-accent/60 pl-4"><b class="block text-lg">Negocio</b><span class="text-xs text-white/45">Entender antes de construir</span></div>
           <div class="border-l border-primary-300/60 pl-4"><b class="block text-lg">Ingeniería</b><span class="text-xs text-white/45">Bases mantenibles</span></div>
-          <div class="border-l border-emerald-300/60 pl-4"><b class="block text-lg">Experiencia</b><span class="text-xs text-white/45">Tecnología fácil de usar</span></div>
+          <div class="border-l border-glow/60 pl-4"><b class="block text-lg">Experiencia</b><span class="text-xs text-white/45">Tecnología fácil de usar</span></div>
         </div>
       </div>
     </div>

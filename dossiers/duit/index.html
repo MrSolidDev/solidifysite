@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Duit by Solidify · Presentación comercial</title>
+<meta name="description" content="Check-in con QR, membresías, cobranza, caja, compras y reportes en una sola plataforma web para gimnasios, estudios y centros deportivos." />
+
+<meta name="solidify:format" content="1" />
+<meta name="solidify:slug" content="duit" />
+<meta name="solidify:kind" content="producto" />
+<meta name="solidify:name" content="Duit" />
+<meta name="solidify:tagline" content="Cada entrada cuenta." />
+<meta name="solidify:accent" content="#713cf0" />
+<meta name="solidify:status" content="Producto disponible" />
+<meta name="solidify:stack" content="Vue 3, TypeScript, FastAPI, PostgreSQL, Docker" />
+<meta name="solidify:tags" content="Software empresarial, Gestión de negocios, Pagos, WhatsApp" />
+<meta name="solidify:audience" content="Gimnasios, estudios y centros deportivos" />
+
+<link rel="stylesheet" href="dossier.css" />
+<style>
+  @font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block; src: url("fonts/manrope-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Manrope"; font-weight: 200 800; font-display: block; src: url("fonts/manrope-latin-ext-wght-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  :root {
+    --accent: #713cf0;
+    --accent-2: #a33cf3;
+    --accent-3: #405cff;
+    --accent-soft: #f6f4ff;
+    --dark: #071127;
+    --dark-glow: #2a1a6b;
+    --font-display: "Manrope", "Segoe UI", sans-serif;
+    --font-body: "Manrope", "Segoe UI", sans-serif;
+    --display-weight: 800;
+  }
+</style>
+</head>
+<body>
+
+<!-- Logo de Duit: mismo trazo que apps/web/public/favicon.svg del producto. -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="duit-g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#a33cf3"/><stop offset=".5" stop-color="#713cf0"/><stop offset="1" stop-color="#405cff"/></linearGradient>
+    <symbol id="duit-logo" viewBox="0 0 64 64"><path fill="url(#duit-g)" fill-rule="evenodd" d="M17 7h18c14.36 0 26 11.640 26 26S49.36 59 35 59H16l9-10h10c8.84 0 16-7.160 16-16s-7.160-16-16-16H25l-4.2 13H9L17 7Z" clip-rule="evenodd"/><path fill="url(#duit-g)" d="M17.5 25H34L22.5 37H31L8 60l6.5-22H6l11.5-13Z"/></symbol>
+  </defs>
+</svg>
+
+<section class="slide slide--dark" data-title="Portada">
+  <div class="brand"><svg role="img" aria-label="Duit"><use href="#duit-logo"/></svg><span class="word">duit</span><span class="by">by Solidify</span></div>
+  <div class="split">
+    <div class="stack">
+      <p class="eyebrow">Gimnasios · estudios · centros deportivos</p>
+      <h1>Cada entrada <span class="grad-text">cuenta.</span></h1>
+      <p class="lead" style="font-size: 20px;">Check-in con QR, membresías, cobranza, caja, compras y reportes en una sola plataforma web.</p>
+      <div class="chips"><span class="chip">Multi-sucursal</span><span class="chip">Mercado Pago Point</span><span class="chip">WhatsApp</span><span class="chip">Escritorio y celular</span></div>
+    </div>
+    <div class="shot shot--tilt" style="--ratio: 700 / 450;"><img src="img/resumen-oscuro.jpg" alt="Resumen de Duit en modo oscuro" /></div>
+  </div>
+  <div class="slide-footer"><span>duit.solidify.com.mx</span><span>Presentación comercial</span></div>
+</section>
+
+<section class="slide" data-title="El reto">
+  <p class="eyebrow">El reto</p>
+  <h2 style="max-width: 820px;">Un negocio de membresías se administra con muchas piezas sueltas.</h2>
+  <div class="grid grid--4" style="margin-top: 44px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></div><h3>Entradas en libreta</h3><p>No se sabe quién entró, con qué membresía ni a qué hora hay más gente.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><h3>Vencimientos olvidados</h3><p>Las renovaciones dependen de que alguien revise y avise a cada persona.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></div><h3>Caja sin cuadrar</h3><p>Efectivo, tarjeta y retiros se anotan aparte y el corte no coincide.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Números a fin de mes</h3><p>Saber cuánto entró, cuánto se gastó y qué se vendió toma horas de hojas de cálculo.</p></div>
+  </div>
+  <p class="statement">Duit junta todo en un mismo sistema: <span class="grad-text">cada entrada, cada cobro y cada gasto quedan registrados</span> y se ven en tiempo real.</p>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="La plataforma">
+  <p class="eyebrow">La plataforma</p>
+  <h2>Todo el negocio en un solo lugar</h2>
+  <p class="lead" style="max-width: 820px;">Funciona en el navegador, sin instalar nada. Cada sucursal tiene su QR, su inventario y su caja, y el administrador ve todo junto o por sucursal.</p>
+  <div class="grid grid--4" style="margin-top: 30px; gap: 14px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2v2h-2zM18 14h2v2h-2z"/></svg></div><h3>Check-in con QR</h3><p>El miembro escanea el QR de la sucursal desde su celular.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M16 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1M9.5 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM21 19v-1a4 4 0 0 0-3-3.9M15.5 3.1a3.5 3.5 0 0 1 0 6.8"/></svg></div><h3>Miembros y planes</h3><p>Membresías, paquetes de clases, planes de pareja y clase de prueba.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 10h18M7 15h4"/></svg></div><h3>Cobranza</h3><p>Membresía y productos en un mismo cobro: efectivo, tarjeta o terminal Point.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM8 8V5h8v3M12 12v4"/></svg></div><h3>Caja</h3><p>Apertura, depósitos, retiros y corte por usuario.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4zM3 4h18v3H3zM9 11h6"/></svg></div><h3>Inventario</h3><p>Existencias por sucursal, costo promedio y margen por producto.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.2M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM18 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/></svg></div><h3>Compras y egresos</h3><p>Proveedores, cuentas por pagar y gastos por categoría.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Reportes</h3><p>Ingresos, egresos y resultado del periodo, exportables a CSV.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12Z"/></svg></div><h3>WhatsApp</h3><p>Avisos automáticos antes de que venza una membresía.</p></div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Check-in con QR">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Control de acceso</p><h2>Check-in con QR, <br />sin filas en recepción</h2></div>
+      <ul class="points">
+        <li><span><b>QR firmado por sucursal.</b> El miembro lo escanea con su celular e ingresa su código.</span></li>
+        <li><span><b>Valida la ubicación.</b> Solo acepta entradas dentro del radio configurado para la sucursal.</span></li>
+        <li><span><b>Valida la membresía.</b> Rechaza membresías vencidas y descuenta clases de los paquetes.</span></li>
+        <li><span><b>Evita duplicados</b> y permite registrar entradas manuales desde recepción.</span></li>
+        <li><span><b>Asistencia en tiempo real:</b> entradas por día, hora pico y uso del QR.</span></li>
+      </ul>
+    </div>
+    <div class="cols" style="--cols: 1.7fr 1fr; --cols-mobile: 1.7fr 1fr; --align: end;">
+      <div class="shot" style="--ratio: 640 / 430;"><img class="crop" src="img/resumen.jpg" alt="Resumen de asistencia" style="--x: .175; --y: .075; --z: 1.24;" /></div>
+      <div class="shot shot--plain" style="--ratio: 240 / 351; border-radius: 22px;"><img src="img/qr.jpg" alt="QR de entrada de una sucursal" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Miembros">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Miembros y membresías</p><h2>La ficha completa <br />de cada miembro</h2></div>
+      <ul class="points">
+        <li><span><b>Planes flexibles:</b> mensual, trimestral, paquetes de clases, planes para varias personas y clase de prueba.</span></li>
+        <li><span><b>Inscripción opcional</b> por plan, con vencimiento calculado al cobrar.</span></li>
+        <li><span><b>Ficha con pestañas:</b> membresía, historial de entradas y compras de cada persona.</span></li>
+        <li><span><b>Importación desde Excel</b> para cargar la base de miembros existente.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 640 / 290;"><img class="crop" src="img/ficha-membresia.jpg" alt="Ficha de membresía" style="--x: .185; --y: .085; --z: 1.24;" /></div>
+      <div class="shot" style="--ratio: 590 / 280;"><img class="crop" src="img/ficha-checkins.jpg" alt="Historial de entradas del miembro" style="--x: .185; --y: .535; --z: 1.45;" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Cobranza">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Ventas</p><h2>Cobra membresías y <br />productos en un paso</h2></div>
+      <ul class="points">
+        <li><span><b>Un solo cobro</b> para la membresía, la inscripción y los productos de la tienda.</span></li>
+        <li><span><b>Efectivo, tarjeta o terminal Mercado Pago Point.</b> El cobro llega a la terminal y se confirma solo.</span></li>
+        <li><span><b>Inventario al momento:</b> cada venta descuenta existencias de la sucursal.</span></li>
+        <li><span><b>Cancelaciones controladas:</b> solo encargados y administradores, con devolución de inventario.</span></li>
+      </ul>
+    </div>
+    <div class="shot" style="--ratio: 660 / 440;"><img class="crop" src="img/cobro.jpg" alt="Pantalla de cobro" style="--x: .185; --y: .19; --z: 1.25;" /></div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Caja">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Caja</p><h2>Cortes de caja <br />que cuadran</h2></div>
+      <ul class="points">
+        <li><span><b>Una caja por usuario</b> con fondo inicial, depósitos y retiros con motivo.</span></li>
+        <li><span><b>Efectivo esperado automático:</b> fondo + ventas en efectivo + depósitos − retiros.</span></li>
+        <li><span><b>Corte con diferencia:</b> se captura lo contado y queda registrada la diferencia.</span></li>
+        <li><span><b>Caja obligatoria opcional:</b> el administrador puede exigir caja abierta para cobrar.</span></li>
+      </ul>
+    </div>
+    <div class="shot" style="--ratio: 660 / 390;"><img class="crop" src="img/caja.jpg" alt="Caja y corte" style="--x: .185; --y: .21; --z: 1.26;" /></div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Compras e inventario">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Compras, inventario y egresos</p><h2>Sabe cuánto ganas <br />en cada producto</h2></div>
+      <ul class="points">
+        <li><span><b>Compras a proveedores</b> que suman existencias y actualizan el costo promedio.</span></li>
+        <li><span><b>Margen por producto</b> calculado con el costo real de cada venta.</span></li>
+        <li><span><b>Cuentas por pagar:</b> registra la compra hoy y págala después.</span></li>
+        <li><span><b>Egresos por categoría</b> (renta, servicios, limpieza…). Si se pagan con efectivo de caja, el retiro se registra solo.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 620 / 290;"><img class="crop" src="img/catalogo.jpg" alt="Catálogo con margen por producto" style="--x: .185; --y: .295; --z: 1.27;" /></div>
+      <div class="shot" style="--ratio: 600 / 260;"><img class="crop" src="img/egresos.jpg" alt="Egresos por categoría" style="--x: .185; --y: .44; --z: 1.27;" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Reportes">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Reportes</p><h2>El resultado del mes, <br />sin hojas de cálculo</h2></div>
+      <ul class="points">
+        <li><span><b>Ingresos, egresos y resultado</b> del periodo, comparados con el periodo anterior.</span></li>
+        <li><span><b>Desglose</b> por día, método de pago, concepto, vendedor y sucursal.</span></li>
+        <li><span><b>Productos y planes más vendidos</b> y utilidad bruta de la tienda.</span></li>
+        <li><span><b>Exporta a CSV</b> ventas y egresos para tu contador.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 640 / 280;"><img class="crop" src="img/reportes.jpg" alt="Reporte del periodo" style="--x: .185; --y: .34; --z: 1.27;" /></div>
+      <div class="shot" style="--ratio: 600 / 280;"><img class="crop" src="img/reportes-grafica.jpg" alt="Gráfica de ingresos" style="--x: .185; --y: .07; --z: 1.27;" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Integraciones">
+  <p class="eyebrow">Integraciones incluidas</p>
+  <h2>WhatsApp y Mercado Pago Point</h2>
+  <div class="grid grid--2" style="gap: 28px; margin-top: 30px;">
+    <div class="stack" style="gap: 12px;">
+      <div class="shot" style="--ratio: 560 / 290;"><img class="crop" src="img/config-whatsapp.jpg" alt="Configuración de WhatsApp" style="--x: .38; --y: .2; --z: 1.65;" /></div>
+      <h3 style="margin-top: 10px;">Recordatorios de vencimiento</h3>
+      <p class="lead" style="margin-top: 0; font-size: 15px; max-width: none;">Duit envía por WhatsApp Business (API oficial de Meta) un aviso días antes de que venza la membresía, por ejemplo a 7, 3 y 1 día. El mensaje usa el nombre del miembro, el plan y la fecha.</p>
+    </div>
+    <div class="stack" style="gap: 12px;">
+      <div class="shot" style="--ratio: 560 / 290;"><img class="crop" src="img/config-point.jpg" alt="Configuración de la terminal Point" style="--x: .38; --y: .2; --z: 1.65;" /></div>
+      <h3 style="margin-top: 10px;">Terminal Point por sucursal</h3>
+      <p class="lead" style="margin-top: 0; font-size: 15px; max-width: none;">Recepción envía el cobro a la terminal desde Duit. Mercado Pago confirma el pago y la venta se marca como pagada, sin capturar montos dos veces.</p>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark" data-title="Fácil de usar">
+  <div class="split split--media-wide">
+    <div class="stack">
+      <div><p class="eyebrow">Fácil de usar</p><h2>Rápido en recepción, <br />cómodo en el celular</h2></div>
+      <ul class="points">
+        <li><span><b>Búsqueda con Ctrl + K:</b> encuentra miembros, productos o pantallas escribiendo unas letras.</span></li>
+        <li><span><b>Barra inferior en el celular</b> con las tareas de recepción: cobrar, check-ins, miembros y buscar.</span></li>
+        <li><span><b>Selector de sucursal</b> que filtra todas las pantallas.</span></li>
+        <li><span><b>Modo claro y oscuro.</b></span></li>
+      </ul>
+    </div>
+    <div class="cols" style="--cols: 1.5fr .8fr .8fr; --cols-mobile: 1fr 1fr; --align: end;">
+      <div class="shot wide" style="--ratio: 560 / 350; align-self: center;"><img class="crop" src="img/palette.jpg" alt="Búsqueda rápida con Ctrl + K" style="--x: .25; --y: .04; --z: 1.7;" /></div>
+      <div class="phone"><img src="img/movil-cobranza.jpg" alt="Cobranza en el celular" /></div>
+      <div class="phone" style="margin-bottom: 40px;"><img src="img/movil-resumen.jpg" alt="Resumen en el celular" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Roles y seguridad">
+  <p class="eyebrow">Equipo y seguridad</p>
+  <h2>Cada quien ve lo que le toca</h2>
+  <div class="split split--text-wide" style="margin-top: 30px; align-items: start;">
+    <table class="matrix">
+      <thead><tr><th>Permiso</th><th>Admin.</th><th>Encargado</th><th>Staff</th><th>Solo lectura</th></tr></thead>
+      <tbody>
+        <tr><td>Miembros y check-ins</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="partial">Consulta</td></tr>
+        <tr><td>Cobrar y usar caja</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td></tr>
+        <tr><td>Registrar egresos</td><td class="yes">✓</td><td class="yes">✓</td><td class="partial">Desde caja</td><td class="no">—</td></tr>
+        <tr><td>Cancelar ventas</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Compras y proveedores</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Reportes</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Usuarios y configuración</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td><td class="no">—</td></tr>
+      </tbody>
+    </table>
+    <ul class="points" style="margin-top: 0; gap: 18px;">
+      <li><span><b>Bloqueo de cuenta</b> tras varios intentos fallidos de acceso.</span></li>
+      <li><span><b>Ventas y egresos no se borran:</b> se cancelan y queda quién, cuándo y por qué.</span></li>
+      <li><span><b>Respaldo de la base de datos</b> antes de cada actualización del sistema.</span></li>
+      <li><span><b>Cobros sin duplicar:</b> si se pierde la conexión al cobrar, la venta no se registra dos veces.</span></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark" data-title="Para integradores">
+  <p class="eyebrow">Para integradores</p>
+  <h2>Una base sólida para <br />implementar con tus clientes</h2>
+  <div class="grid grid--3" style="margin-top: 34px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div><h3>API REST documentada</h3><p>Todas las funciones de la app están expuestas en una API con documentación OpenAPI, lista para conectar otros sistemas.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg></div><h3>Multi-organización</h3><p>Varias organizaciones en una misma instalación, cada una con sus sucursales, usuarios y datos separados.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Arquitectura modular</h3><p>FastAPI, PostgreSQL y Vue 3. Cada área del negocio es un módulo independiente, así que agregar funciones no rompe lo existente.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></div><h3>Despliegue con Docker</h3><p>Se instala con Docker Compose. Las actualizaciones respaldan la base y migran sin tocar los datos existentes.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>Datos que entran y salen</h3><p>Importación de miembros desde Excel y exportación de ventas y egresos a CSV.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><h3>Integraciones activas</h3><p>Mercado Pago Point con confirmación por webhook y WhatsApp Cloud API de Meta.</p></div>
+  </div>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Implementación">
+  <p class="eyebrow">Implementación</p>
+  <h2>Cómo arrancamos</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Sucursales</h3><p>Damos de alta cada sucursal con su ubicación y generamos su QR de entrada.</p></div>
+    <div class="step"><div class="n">2</div><h3>Planes y productos</h3><p>Cargamos membresías, paquetes, precios e inventario inicial.</p></div>
+    <div class="step"><div class="n">3</div><h3>Miembros</h3><p>Importamos la base actual desde Excel y asignamos sus membresías vigentes.</p></div>
+    <div class="step"><div class="n">4</div><h3>Equipo</h3><p>Creamos los usuarios con su rol y entregamos el manual de usuario.</p></div>
+    <div class="step"><div class="n">5</div><h3>Integraciones</h3><p>Conectamos WhatsApp y la terminal Point cuando el negocio esté listo.</p></div>
+  </div>
+  <p class="lead" style="margin-top: 36px; max-width: 900px;">Las funciones se pueden activar por etapas. Por ejemplo, la caja obligatoria inicia desactivada para que recepción se acostumbre primero a cobrar en Duit.</p>
+  <div class="slide-footer"><span>Duit by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark slide--center" data-title="Agenda una demo">
+  <div class="brand brand--lg"><svg role="img" aria-label="Duit"><use href="#duit-logo"/></svg><span class="word">duit</span><span class="by">by Solidify</span></div>
+  <h2 class="display" style="margin-top: 34px; max-width: 860px;">Agenda una demostración con <span class="grad-text">tus propios datos.</span></h2>
+  <p class="lead" style="font-size: 20px; max-width: 760px;">Te mostramos Duit funcionando con tus planes, tus sucursales y tu forma de cobrar.</p>
+  <div class="chips" style="margin-top: 40px;"><span class="chip" style="font-size: 16px; padding: 10px 18px;">solidify.com.mx</span></div>
+  <p class="note note--corner">Las capturas de esta presentación usan datos ficticios.</p>
+</section>
+
+</body>
+</html>

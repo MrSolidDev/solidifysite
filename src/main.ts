@@ -9,15 +9,15 @@ import router from './router'
 
 const app = createApp(App)
 
-const SoldifyPallete = definePreset(Aura, {
+const SolidifyPalette = definePreset(Aura, {
   semantic: {
-    primary: palette('#4A3C7B')
+    primary: palette('#7C3AED')
   }
 })
 
 app.use(PrimeVue, {
     theme: {
-        preset: SoldifyPallete,
+        preset: SolidifyPalette,
         options: {
             prefix: 'p',
             darkModeSelector: '',

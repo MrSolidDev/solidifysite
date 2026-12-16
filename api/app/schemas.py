@@ -30,16 +30,15 @@ class TechnologyRead(TechnologyCreate, ORMModel):
     id: uuid.UUID
 
 
-class MediaCreate(BaseModel):
-    type: str = Field(pattern=r"^(image|video|demo)$")
-    url: str = Field(min_length=1, max_length=500)
-    alt: str = Field(default="", max_length=300)
-    sort_order: int = Field(default=0, ge=0)
+class ProjectDossier(ORMModel):
+    """Presentación publicada de un producto."""
 
-
-class MediaRead(MediaCreate, ORMModel):
-    id: uuid.UUID
-    project_id: uuid.UUID
+    slug: str
+    kind: str
+    cover_url: str
+    entry_url: str
+    pdf_url: str
+    slide_count: int
 
 
 class ProjectBase(BaseModel):
@@ -47,7 +46,6 @@ class ProjectBase(BaseModel):
     name: str = Field(min_length=1, max_length=200)
     tagline: str | None = Field(default=None, max_length=300)
     short_description: str | None = None
-    full_description: str | None = None
     status: str | None = Field(default=None, max_length=100)
     project_url: HttpUrl | None = None
     repository_url: HttpUrl | None = None
@@ -60,20 +58,11 @@ class ProjectCreate(ProjectBase):
     technology_ids: list[uuid.UUID] = Field(default_factory=list)
 
 
-class CaseStudySummary(ORMModel):
-    id: uuid.UUID
-    slug: str
-    title: str
-    challenge: str
-    results: str
-
-
 class ProjectUpdate(BaseModel):
     slug: str | None = Field(default=None, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=160)
     name: str | None = Field(default=None, min_length=1, max_length=200)
     tagline: str | None = Field(default=None, max_length=300)
     short_description: str | None = None
-    full_description: str | None = None
     status: str | None = Field(default=None, max_length=100)
     project_url: HttpUrl | None = None
     repository_url: HttpUrl | None = None
@@ -90,47 +79,88 @@ class ProjectRead(ProjectBase, ORMModel):
     created_at: datetime
     updated_at: datetime
     technologies: list[TechnologyRead]
-    media: list[MediaRead]
-    case_studies: list[CaseStudySummary]
+    dossier: ProjectDossier | None
 
 
-class ProjectSummary(ORMModel):
+class DossierSlide(BaseModel):
+    index: int
+    title: str
+    thumb_url: str
+
+
+class DossierVersionRead(BaseModel):
+    id: uuid.UUID
+    number: int
+    name: str
+    tagline: str
+    note: str | None
+    slide_count: int
+    size_bytes: int
+    source_hash: str
+    warnings: list[str]
+    uploaded_by: str | None
+    created_at: datetime
+    is_published: bool
+    entry_url: str
+    pdf_url: str
+    cover_url: str
+    slides: list[DossierSlide]
+
+
+class DossierAdminRead(BaseModel):
     id: uuid.UUID
     slug: str
+    kind: str
     name: str
-    tagline: str | None
-    technologies: list[TechnologyRead]
-
-
-class CaseStudyBase(BaseModel):
-    project_id: uuid.UUID
-    slug: str = Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=160)
-    title: str = Field(min_length=1, max_length=250)
-    challenge: str = Field(min_length=1)
-    solution: str = Field(min_length=1)
-    architecture: str | None = None
-    results: str = Field(min_length=1)
-    publication_status: PublicationStatus = PublicationStatus.draft
-    published_at: datetime | None = None
-
-
-class CaseStudyCreate(CaseStudyBase):
-    pass
-
-
-class CaseStudyUpdate(BaseModel):
-    slug: str | None = Field(default=None, pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=160)
-    title: str | None = Field(default=None, min_length=1, max_length=250)
-    challenge: str | None = Field(default=None, min_length=1)
-    solution: str | None = Field(default=None, min_length=1)
-    architecture: str | None = None
-    results: str | None = Field(default=None, min_length=1)
-    publication_status: PublicationStatus | None = None
-    published_at: datetime | None = None
-
-
-class CaseStudyRead(CaseStudyBase, ORMModel):
-    id: uuid.UUID
+    tagline: str
+    accent: str | None
+    cover_url: str | None
+    project_id: uuid.UUID | None
+    project_slug: str | None
+    featured: bool
+    sort_order: int
+    published_version_id: uuid.UUID | None
+    published_version_number: int | None
+    published_at: datetime | None
     created_at: datetime
     updated_at: datetime
-    project: ProjectSummary
+    versions: list[DossierVersionRead]
+
+
+class DossierUploadResult(BaseModel):
+    created: bool
+    published: bool
+    version: DossierVersionRead
+    dossier: DossierAdminRead
+
+
+class DossierUpdate(BaseModel):
+    project_id: uuid.UUID | None = None
+    featured: bool | None = None
+    sort_order: int | None = Field(default=None, ge=0, le=10_000)
+
+
+class DossierPublish(BaseModel):
+    version_id: uuid.UUID
+
+
+class DossierPublic(BaseModel):
+    slug: str
+    kind: str
+    name: str
+    tagline: str
+    description: str | None
+    accent: str | None
+    status: str | None
+    audience: str | None
+    stack: list[str]
+    tags: list[str]
+    featured: bool
+    version: int
+    published_at: datetime | None
+    project_slug: str | None
+    slide_count: int
+    entry_url: str
+    pdf_url: str
+    cover_url: str
+    slides: list[DossierSlide]

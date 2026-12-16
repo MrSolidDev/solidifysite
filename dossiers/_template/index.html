@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{{NAME}} by Solidify · Presentación comercial</title>
+<meta name="description" content="Describe en una o dos frases qué resuelve {{NAME}} y para quién." />
+
+<!-- Metadatos del formato Solidify Dossier v1 (ver dossiers/README.md) -->
+<meta name="solidify:format" content="1" />
+<meta name="solidify:slug" content="{{SLUG}}" />
+<meta name="solidify:kind" content="producto" />
+<meta name="solidify:name" content="{{NAME}}" />
+<meta name="solidify:tagline" content="Frase corta de valor." />
+<meta name="solidify:accent" content="#7c3aed" />
+<meta name="solidify:status" content="En desarrollo" />
+<meta name="solidify:stack" content="Vue 3, TypeScript" />
+<meta name="solidify:tags" content="Software empresarial" />
+<meta name="solidify:audience" content="Para quién es" />
+
+<link rel="stylesheet" href="dossier.css" />
+<style>
+  /* Identidad del producto: solo variables. Para otra fuente, agrega su @font-face con archivos en fonts/. */
+  :root {
+    --accent: #7c3aed;
+    --accent-2: #c084fc;
+    --accent-3: #22e4e8;
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Portada: siempre la primera lámina. Su imagen se usa como portada en la galería. -->
+<section class="slide slide--dark" data-title="Portada">
+  <div class="brand"><span class="word">{{NAME}}</span><span class="by">by Solidify</span></div>
+  <div class="split">
+    <div class="stack">
+      <p class="eyebrow">Para quién es</p>
+      <h1>Frase de valor <span class="grad-text">memorable.</span></h1>
+      <p class="lead">Qué hace el producto, en una frase.</p>
+      <div class="chips"><span class="chip">Característica 1</span><span class="chip">Característica 2</span><span class="chip">Característica 3</span></div>
+    </div>
+    <div class="shot shot--tilt"><img src="img/portada.svg" alt="Pantalla principal de {{NAME}}" /></div>
+  </div>
+  <div class="slide-footer"><span>{{NAME}} by Solidify</span><span>Presentación comercial</span></div>
+</section>
+
+<!-- 2. El reto: tarjetas con íconos. -->
+<section class="slide" data-title="El reto">
+  <p class="eyebrow">El reto</p>
+  <h2>El problema que resuelve, dicho como lo vive el cliente.</h2>
+  <div class="grid grid--4">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><h3>Dolor 1</h3><p>Descripción breve del dolor.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg></div><h3>Dolor 2</h3><p>Descripción breve del dolor.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3zM3 11h18M7 15h3"/></svg></div><h3>Dolor 3</h3><p>Descripción breve del dolor.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>Dolor 4</h3><p>Descripción breve del dolor.</p></div>
+  </div>
+  <p class="statement">{{NAME}} lo resuelve así: <span class="grad-text">la promesa central.</span></p>
+  <div class="slide-footer"><span>{{NAME}} by Solidify</span><span class="num"></span></div>
+</section>
+
+<!-- 3. Funcionalidad: texto a la izquierda, captura a la derecha. Patrón más común. -->
+<section class="slide" data-title="Funcionalidad">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Módulo</p><h2>Título del beneficio, <br />no de la función</h2></div>
+      <ul class="points">
+        <li><span><b>Punto fuerte.</b> Explicación corta.</span></li>
+        <li><span><b>Punto fuerte.</b> Explicación corta.</span></li>
+        <li><span><b>Punto fuerte.</b> Explicación corta.</span></li>
+      </ul>
+    </div>
+    <!-- Recorte con zoom: --x/--y inicio del recorte (fracción), --z zoom. -->
+    <div class="shot"><img class="crop" src="img/portada.svg" alt="Captura del módulo" style="--x:.1; --y:.1; --z:1.2;" /></div>
+  </div>
+  <div class="slide-footer"><span>{{NAME}} by Solidify</span><span class="num"></span></div>
+</section>
+
+<!-- 4. Implementación: pasos numerados. -->
+<section class="slide" data-title="Implementación">
+  <p class="eyebrow">Implementación</p>
+  <h2>Cómo arrancamos</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Paso</h3><p>Qué pasa en este paso.</p></div>
+    <div class="step"><div class="n">2</div><h3>Paso</h3><p>Qué pasa en este paso.</p></div>
+    <div class="step"><div class="n">3</div><h3>Paso</h3><p>Qué pasa en este paso.</p></div>
+    <div class="step"><div class="n">4</div><h3>Paso</h3><p>Qué pasa en este paso.</p></div>
+    <div class="step"><div class="n">5</div><h3>Paso</h3><p>Qué pasa en este paso.</p></div>
+  </div>
+  <div class="slide-footer"><span>{{NAME}} by Solidify</span><span class="num"></span></div>
+</section>
+
+<!-- 5. Cierre: llamada a la acción. -->
+<section class="slide slide--dark slide--center" data-title="Agenda una demo">
+  <div class="brand brand--lg"><span class="word">{{NAME}}</span><span class="by">by Solidify</span></div>
+  <h2 class="display" style="margin-top: 32px; max-width: 860px;">Agenda una demostración con <span class="grad-text">tus propios datos.</span></h2>
+  <p class="lead" style="font-size: 20px; max-width: 760px;">Una frase sobre qué verá el cliente en la demo.</p>
+  <div class="chips"><span class="chip">solidify.com.mx</span></div>
+  <p class="note note--corner">Las capturas de esta presentación usan datos ficticios.</p>
+</section>
+
+</body>
+</html>

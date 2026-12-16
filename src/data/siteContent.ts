@@ -12,6 +12,8 @@ export type Service = {
 
 export type Product = {
   id: string
+  /** Slug del producto en la API, para enlazar a su ficha en /projects/:slug. */
+  slug: string
   familyId: string
   status: string
   icon: string
@@ -33,18 +35,14 @@ export type SolutionFamily = {
   icon: string
 }
 
-export type CaseStudy = {
-  id: string
-  serviceIds: string[]
-  eyebrow: string
-  title: string
-  challenge: string
-  solution: string
-  result: string
-  stack: string[]
-}
-
 export const productFamilies: SolutionFamily[] = [
+  {
+    id: 'operacion',
+    name: 'Gestión de negocios',
+    eyebrow: 'Operación diaria',
+    description: 'Plataformas para administrar la operación diaria de negocios de membresías: acceso, cobranza, caja y reportes en un mismo lugar.',
+    icon: 'pi pi-briefcase',
+  },
   {
     id: 'ollin',
     name: 'Familia Ollin',
@@ -73,7 +71,37 @@ export const serviceFamilies: SolutionFamily[] = [
 
 export const products: Product[] = [
   {
+    id: 'duit',
+    slug: 'duit',
+    familyId: 'operacion',
+    status: 'Producto disponible',
+    icon: 'pi pi-qrcode',
+    title: 'Duit',
+    shortDescription: 'Check-in con QR, membresías, cobranza, caja, compras y reportes en una sola plataforma web para gimnasios, estudios y centros deportivos.',
+    description: 'Un negocio de membresías se administra con muchas piezas sueltas: entradas en libreta, vencimientos olvidados y cortes de caja que no cuadran. Duit junta todo en un mismo sistema: cada entrada, cada cobro y cada gasto quedan registrados y se ven en tiempo real, por sucursal o en conjunto.',
+    salesFocus: 'Cada entrada cuenta. El negocio completo en el navegador, sin instalar nada, con WhatsApp y Mercado Pago Point integrados.',
+    valuePoints: [
+      'Sabe quién entró, con qué membresía y a qué hora hay más gente.',
+      'Renovaciones con avisos automáticos por WhatsApp antes del vencimiento.',
+      'Cortes de caja que cuadran, con la diferencia registrada.',
+      'El resultado del mes sin hojas de cálculo.',
+    ],
+    features: [
+      'Check-in con QR por sucursal y validación de ubicación',
+      'Membresías, paquetes de clases, planes de pareja y clase de prueba',
+      'Cobro de membresía y productos en un paso, con terminal Mercado Pago Point',
+      'Caja por usuario con fondo, depósitos, retiros y corte',
+      'Inventario por sucursal con costo promedio y margen por producto',
+      'Compras, proveedores, cuentas por pagar y egresos por categoría',
+      'Reportes por periodo exportables a CSV',
+      'Roles y permisos: administrador, encargado, staff y solo lectura',
+    ],
+    useCases: ['Control de acceso', 'Renovación de membresías', 'Cobranza en recepción', 'Corte de caja diario', 'Reportes para el contador'],
+    audiences: ['Gimnasios', 'Estudios', 'Centros deportivos', 'Negocios multi-sucursal'],
+  },
+  {
     id: 'concursos-interactivos',
+    slug: 'ollin-pulse',
     familyId: 'ollin',
     status: 'Producto disponible',
     icon: 'pi pi-trophy',
@@ -102,6 +130,7 @@ export const products: Product[] = [
   },
   {
     id: 'ollin-media',
+    slug: 'ollin-media',
     familyId: 'ollin',
     status: 'Producto disponible',
     icon: 'pi pi-play-circle',
@@ -180,39 +209,6 @@ export const services: Service[] = [
     description: 'Aterrizamos necesidades de negocio en una ruta técnica viable, con alcance, prioridades y decisiones comprensibles.',
     deliverables: ['Diagnóstico y arquitectura', 'Roadmap de producto', 'Acompañamiento técnico'],
     technologies: ['Discovery', 'Arquitectura', 'Agile', 'Cloud'],
-  },
-]
-
-export const caseStudies: CaseStudy[] = [
-  {
-    id: 'finanzas-sap',
-    serviceIds: ['software', 'integraciones'],
-    eyebrow: 'Operación financiera',
-    title: 'Control empresarial conectado con SAP y AWS',
-    challenge: 'La información financiera vivía en distintos puntos y requería seguimiento manual para completar procesos internos.',
-    solution: 'Una plataforma web modular conectada a servicios OData y funciones en AWS para consultar, validar y procesar información.',
-    result: 'Flujos más claros, datos centralizados y una base reutilizable para nuevas herramientas operativas.',
-    stack: ['Vue 3', 'TypeScript', 'SAP OData', 'AWS Lambda'],
-  },
-  {
-    id: 'retail-interactivo',
-    serviceIds: ['experiencias', 'software'],
-    eyebrow: 'Retail y espacios físicos',
-    title: 'Contenido que reacciona a cada interacción',
-    challenge: 'Las pantallas mostraban contenido estático y no respondían a la presencia o acciones de los visitantes.',
-    solution: 'Una experiencia basada en QuickplayX, sensores y controladores para activar contenido, iluminación y secuencias en tiempo real.',
-    result: 'Una experiencia diferenciada, administrable y preparada para replicarse en nuevos espacios.',
-    stack: ['QuickplayX', 'Sensores PIR', 'Nexmosphere', 'Raspberry Pi'],
-  },
-  {
-    id: 'preventa-b2b',
-    serviceIds: ['consultoria', 'software'],
-    eyebrow: 'Preventa tecnológica',
-    title: 'De necesidades ambiguas a propuestas ejecutables',
-    challenge: 'Los proyectos comenzaban con ideas amplias, múltiples involucrados y poca definición técnica.',
-    solution: 'Un proceso de discovery, prototipado y documentación para convertir necesidades en alcances, demos y rutas de implementación.',
-    result: 'Mejor alineación entre negocio y tecnología, menos incertidumbre y decisiones de inversión más claras.',
-    stack: ['Discovery', 'Prototipado', 'Arquitectura', 'Project management'],
   },
 ]
 

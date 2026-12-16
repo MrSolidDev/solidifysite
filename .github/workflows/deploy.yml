@@ -30,6 +30,8 @@ jobs:
             fi
 
             docker compose up -d --build --remove-orphans
+            # Imágenes de la galería retirada (migración 20261215_02). Idempotente; se puede quitar tras el primer despliegue.
+            docker compose exec -T api rm -rf /app/uploads/projects
             docker compose exec -T api python -m scripts.seed
             docker compose exec -T api python -m scripts.create_admin
 
@@ -42,3 +44,4 @@ jobs:
 
             docker compose exec -T web wget -q --spider http://127.0.0.1/health
             docker compose exec -T web wget -qO- http://127.0.0.1/api/projects > /dev/null
+            docker compose exec -T web wget -qO- http://127.0.0.1/api/dossiers > /dev/null
