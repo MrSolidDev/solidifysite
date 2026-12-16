@@ -43,7 +43,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
 
 .site-shell {
   min-height: 100vh;
-  overflow: hidden;
+  overflow: clip; /* recorta sin anular position: sticky */
   background:
     radial-gradient(circle at 85% 6%, rgba(124, 58, 237, .20), transparent 30rem),
     radial-gradient(circle at 8% 42%, rgba(232, 121, 249, .07), transparent 26rem),

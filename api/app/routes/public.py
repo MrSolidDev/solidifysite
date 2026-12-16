@@ -2,7 +2,7 @@ from fastapi import APIRouter, HTTPException
 from sqlalchemy import select
 
 from app.dependencies import DbSession
-from app.models import Dossier, Project, PublicationStatus, Technology
+from app.models import Project, PublicationStatus, Technology
 from app.queries import project_query
 from app.schemas import ProjectRead, TechnologyRead
 
@@ -11,13 +11,9 @@ router = APIRouter()
 
 @router.get("/projects", response_model=list[ProjectRead])
 def list_projects(db: DbSession, featured: bool | None = None) -> list[Project]:
-    """Catálogo: solo productos publicados que ya tienen su presentación (dossier) publicada."""
     query = (
         project_query()
-        .where(
-            Project.publication_status == PublicationStatus.published,
-            Project.dossiers.any(Dossier.published_version_id.is_not(None)),
-        )
+        .where(Project.publication_status == PublicationStatus.published)
         .order_by(Project.featured.desc(), Project.published_at.desc())
     )
     if featured is not None:

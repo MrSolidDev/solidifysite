@@ -15,7 +15,7 @@ import BrandMark from '@/components/brand/BrandMark.vue'
           Solidify diseña software empresarial, integraciones y experiencias interactivas que conectan personas, información y operación.
         </p>
         <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-          <RouterLink :to="{ name: 'projects' }" class="rounded-full bg-accent px-6 py-3.5 text-center font-semibold text-night transition hover:-translate-y-0.5 hover:bg-accent-soft">Explorar productos <i class="pi pi-arrow-up-right ml-2 text-sm"></i></RouterLink>
+          <RouterLink :to="{ name: 'work' }" class="rounded-full bg-accent px-6 py-3.5 text-center font-semibold text-night transition hover:-translate-y-0.5 hover:bg-accent-soft">Ver trabajo <i class="pi pi-arrow-right ml-2 text-sm"></i></RouterLink>
           <RouterLink :to="{ name: 'home', hash: '#servicios' }" class="rounded-full border border-white/15 px-6 py-3.5 text-center font-medium transition hover:border-white/35 hover:bg-white/5">Ver servicios</RouterLink>
         </div>
       </div>

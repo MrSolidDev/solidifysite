@@ -167,10 +167,8 @@ def test_links_project_with_same_slug(admin_client):
     linked = client.get("/api/projects/demo").json()["dossier"]
     assert linked["slug"] == "demo" and linked["slide_count"] == 1
     assert linked["entry_url"].endswith("/index.html") and linked["cover_url"].endswith("/cover.webp")
-    assert [item["slug"] for item in client.get("/api/projects").json()] == ["demo"]
     client.post(f"/api/admin/dossiers/{dossier['id']}/unpublish", headers=headers)
     assert client.get("/api/projects/demo").json()["dossier"] is None
-    assert client.get("/api/projects").json() == []
 
 
 def test_cannot_delete_published_version_but_can_delete_dossier(admin_client, upload_dir):

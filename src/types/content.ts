@@ -89,6 +89,25 @@ export type DossierUploadResult = {
   dossier: Dossier
 }
 
+/** Dossier publicado, tal como lo entrega la galería pública. */
+export type PublicDossier = {
+  slug: string
+  kind: DossierKind
+  name: string
+  tagline: string
+  description: string | null
+  accent: string | null
+  status: string | null
+  audience: string | null
+  stack: string[]
+  tags: string[]
+  slide_count: number
+  entry_url: string
+  pdf_url: string
+  cover_url: string
+  slides: DossierSlide[]
+}
+
 /** Rechazo del servidor al validar un paquete (HTTP 422). */
 export type DossierValidationError = {
   message: string

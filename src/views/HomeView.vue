@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import PublicLayout from '@/layouts/PublicLayout.vue'
 import Presentacion from '@/components/Presentacion.vue'
-import Productos from '@/components/Productos.vue'
+import Trabajo from '@/components/Trabajo.vue'
 import Servicios from '@/components/Servicios.vue'
 import AboutMe from '@/components/AboutMe.vue'
 import MisionVisionValores from '@/components/misionVisionValores.vue'
@@ -10,7 +10,7 @@ import MisionVisionValores from '@/components/misionVisionValores.vue'
 <template>
   <PublicLayout>
     <Presentacion id="inicio" />
-    <Productos id="productos" />
+    <Trabajo id="trabajo" />
     <Servicios id="servicios" />
     <MisionVisionValores id="proceso" />
     <AboutMe id="empresa" />
