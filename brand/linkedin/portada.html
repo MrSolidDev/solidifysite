@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<title>Solidify · Portada de LinkedIn (1584 × 396)</title>
+<!-- Para regenerar los PNG: node brand/linkedin/build.mjs. La zona inferior izquierda queda libre para la foto de perfil. -->
+<style>
+  @font-face { font-family: "Space Grotesk"; font-weight: 300 700; src: url("../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 100 900; src: url("../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1584px; height: 396px; overflow: hidden; background: #0a0b14; }
+  .cover {
+    position: relative; width: 1584px; height: 396px; overflow: hidden; color: #eeebff; font-family: "Inter", sans-serif;
+    background:
+      radial-gradient(520px 420px at 1388px 190px, rgba(124, 58, 237, .55), transparent 72%),
+      radial-gradient(620px 360px at 120px 0, rgba(124, 58, 237, .28), transparent 70%),
+      radial-gradient(520px 300px at 760px 430px, rgba(34, 228, 232, .10), transparent 70%),
+      #0a0b14;
+  }
+  .ring { position: absolute; left: 1388px; top: 198px; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid rgba(255, 255, 255, .12); }
+  .mark { position: absolute; left: 1388px; top: 198px; width: 330px; transform: translate(-50%, -50%); }
+  .text { position: absolute; left: 556px; top: 50%; width: 640px; transform: translateY(-50%); }
+  h1 { white-space: nowrap; font: 700 80px/1 "Space Grotesk", sans-serif; letter-spacing: -.04em; }
+  .slogan { margin-top: 20px; white-space: nowrap; font: 500 28px/1.2 "Space Grotesk", sans-serif; letter-spacing: -.015em; }
+  .slogan em { font-style: normal; color: #c084fc; }
+  .role { margin-top: 10px; font-size: 22px; color: #cfcbe6; }
+  .contact { display: flex; gap: 14px; margin-top: 30px; font-size: 24px; font-weight: 600; white-space: nowrap; }
+  .contact span { padding: 10px 20px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .22); }
+  .contact .site { background: #22e4e8; border-color: #22e4e8; color: #0a0b14; }
+  .wordmark { position: absolute; left: 64px; top: 48px; font: 700 50px/1 "Space Grotesk", sans-serif; letter-spacing: -.035em; }
+</style>
+</head>
+<body>
+  <div class="cover">
+    <div class="ring" style="width: 350px; height: 350px"></div>
+    <div class="ring" style="width: 480px; height: 480px; border-style: dashed"></div>
+    <img class="mark" src="../../src/assets/brand/solidify-mark.svg" alt="" />
+    <p class="wordmark">solidify</p>
+    <div class="text">
+      <h1>Bryan Rodríguez</h1>
+      <p class="slogan">Transformando ideas en <em>soluciones prácticas</em></p>
+      <p class="role">Founder &amp; Full Stack Developer</p>
+      <p class="contact"><span class="site">solidify.com.mx</span><span>rdgz.d.bryan@gmail.com</span></p>
+    </div>
+  </div>
+</body>
+</html>
