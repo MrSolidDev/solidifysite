@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<title>Solidify · Foto de perfil (1080 × 1080)</title>
+<!-- Se regenera con node brand/linkedin/build.mjs. El lobo queda dentro del círculo con que LinkedIn recorta la imagen. -->
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1080px; height: 1080px; overflow: hidden; }
+  .avatar {
+    position: relative; width: 1080px; height: 1080px; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 46%, rgba(124, 58, 237, .62) 0, rgba(124, 58, 237, .22) 34%, transparent 62%),
+      radial-gradient(circle at 50% 100%, rgba(34, 228, 232, .12), transparent 45%),
+      #0a0b14;
+  }
+  .ring { position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); border: 2px solid rgba(255, 255, 255, .10); }
+  .mark { position: absolute; left: 50%; top: calc(50% + 22px); width: 760px; transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+  <div class="avatar">
+    <div class="ring" style="width: 860px; height: 860px"></div>
+    <div class="ring" style="width: 980px; height: 980px; border-style: dashed; border-color: rgba(255, 255, 255, .07)"></div>
+    <img class="mark" src="../../src/assets/brand/solidify-mark.svg" alt="" />
+  </div>
+</body>
+</html>
