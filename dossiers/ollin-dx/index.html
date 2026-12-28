@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ollin DX by Solidify · Presentación comercial</title>
+<meta name="description" content="Señalización digital: contenido, campañas, horarios y estado de todas tus pantallas desde un panel web, con un reproductor para Windows que sigue funcionando sin internet." />
+
+<meta name="solidify:format" content="1" />
+<meta name="solidify:slug" content="ollin-dx" />
+<meta name="solidify:kind" content="producto" />
+<meta name="solidify:name" content="Ollin DX" />
+<meta name="solidify:tagline" content="Pon tus pantallas en movimiento." />
+<meta name="solidify:accent" content="#4059ff" />
+<meta name="solidify:status" content="En beta" />
+<meta name="solidify:stack" content="React, TypeScript, FastAPI, PostgreSQL, Electron, Docker" />
+<meta name="solidify:tags" content="Señalización digital, Pantallas, Software empresarial" />
+<meta name="solidify:audience" content="Comercios, gimnasios, clínicas y negocios con pantallas" />
+
+<link rel="stylesheet" href="dossier.css" />
+<style>
+  /* Azul propio de Ollin. El cian de la marca solo indica posición en el panel, por eso no se usa aquí. */
+  :root {
+    --accent: #4059ff;
+    --accent-2: #6079ff;
+    --accent-3: #3148e6;
+    --accent-soft: #eef1ff;
+    --dark: #0a0b14;
+    --dark-glow: #232a78;
+  }
+  .slide--dark { --grad: linear-gradient(120deg, #a3b5ff 0%, #6079ff 100%); }
+</style>
+</head>
+<body>
+
+<section class="slide slide--dark" data-title="Portada">
+  <div class="brand"><img src="img/ollin-mark.svg" alt="" /><span class="word">Ollin DX</span><span class="by">by Solidify</span></div>
+  <div class="split">
+    <div class="stack">
+      <p class="eyebrow">Señalización digital</p>
+      <h1>Pon tus pantallas en <span class="grad-text">movimiento.</span></h1>
+      <p class="lead" style="font-size: 20px;">Contenido, campañas, horarios y estado de todas tus pantallas desde un solo panel web.</p>
+      <div class="chips"><span class="chip">Varias sucursales</span><span class="chip">Horarios</span><span class="chip">Reproducción sin internet</span><span class="chip">Escritorio y celular</span></div>
+    </div>
+    <div class="shot shot--tilt" style="--ratio: 700 / 450;"><img src="img/inicio.jpg" alt="Inicio de Ollin DX con el estado de las pantallas" /></div>
+  </div>
+  <div class="slide-footer"><span>solidify.com.mx</span><span>Presentación comercial</span></div>
+</section>
+
+<section class="slide" data-title="El reto">
+  <p class="eyebrow">El reto</p>
+  <h2 style="max-width: 860px;">Tener pantallas es fácil. Mantenerlas al día en cada lugar, no.</h2>
+  <div class="grid grid--4" style="margin-top: 44px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 10h10v7a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4zM9 10V3h6v7M11 6h.01M13 6h.01"/></svg></div><h3>Contenido en USB</h3><p>Cambiar un anuncio obliga a ir a cada pantalla con el archivo correcto.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><h3>Promociones a destiempo</h3><p>El menú de la mañana sigue puesto en la tarde porque nadie lo cambió.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4"/></svg></div><h3>Pantallas apagadas</h3><p>Nadie se entera de que una pantalla falló hasta que un cliente lo dice.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 5-3M22 8.5a15 15 0 0 0-9.5-3.900M5.5 12.5a10 10 0 0 1 4-2.200M18.5 12.5a10 10 0 0 0-2-1.400M9 16a4.5 4.5 0 0 1 6 0M12 20h.01M3 3l18 18"/></svg></div><h3>Internet inestable</h3><p>Si el contenido depende de la conexión, una falla deja la pantalla en blanco.</p></div>
+  </div>
+  <p class="statement">Ollin DX lo lleva a un solo panel: <span class="grad-text">decides qué se ve, en qué pantalla y a qué hora,</span> y sabes cuáles están conectadas.</p>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="La plataforma">
+  <p class="eyebrow">La plataforma</p>
+  <h2>Un panel web y un reproductor en cada pantalla</h2>
+  <p class="lead" style="max-width: 860px;">El panel funciona en el navegador. OLLIN DS se instala en el equipo Windows de cada pantalla, descarga lo que le toca y lo reproduce.</p>
+  <div class="grid grid--4" style="margin-top: 30px; gap: 14px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></svg></div><h3>Proyectos</h3><p>Agrupa pantallas, contenido y campañas por cliente, marca o sucursal.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 16l5-5 4 4 2-2 5 5M15 9h.01"/></svg></div><h3>Contenido</h3><p>Biblioteca de imágenes y videos por proyecto, con su espacio usado.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg></div><h3>Campañas</h3><p>Editor con orden, duración y vista previa antes de publicar.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg></div><h3>Publicación</h3><p>Una campaña en varias pantallas a la vez, con confirmación de cada una.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg></div><h3>Horarios</h3><p>Campañas por días, horas y fechas. La habitual vuelve sola.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 7l9 6 9-6"/></svg></div><h3>Estado y avisos</h3><p>Qué pantallas están en línea y un correo cuando una se desconecta.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></div><h3>OLLIN DS</h3><p>Reproductor para Windows que sigue funcionando sin internet.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></svg></div><h3>LX Vision</h3><p>Con una cámara, cambia la campaña cuando alguien se acerca.</p></div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Contenido">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Contenido</p><h2>Tus imágenes y videos, <br />en un solo lugar</h2></div>
+      <ul class="points">
+        <li><span><b>Arrastra y suelta.</b> Sube varios archivos a la vez y sigue trabajando mientras cargan.</span></li>
+        <li><span><b>Miniatura, medidas y duración</b> de cada archivo, con búsqueda y filtros.</span></li>
+        <li><span><b>Sabes dónde se usa:</b> cada archivo indica en cuántas pantallas está.</span></li>
+        <li><span><b>Protegido contra descuidos:</b> no se puede borrar un archivo que forma parte de una campaña.</span></li>
+        <li><span><b>Espacio a la vista:</b> cuánto usa tu cuenta y cuál es su límite.</span></li>
+      </ul>
+    </div>
+    <div class="shot" style="--ratio: 660 / 380;"><img src="img/contenido.jpg" alt="Biblioteca de contenido de un proyecto" /></div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Campañas">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Campañas</p><h2>Arma la campaña y <br />mírala antes de publicar</h2></div>
+      <ul class="points">
+        <li><span><b>Línea de tiempo:</b> acomoda los archivos y define cuánto dura cada uno.</span></li>
+        <li><span><b>Vista previa en el navegador</b> con el orden, las duraciones y la forma de la pantalla elegida.</span></li>
+        <li><span><b>Guardar no es publicar.</b> Las pantallas siguen con lo último publicado hasta que tú decidas.</span></li>
+        <li><span><b>Trabajo en equipo sin pisarse:</b> si alguien más cambió la campaña, el panel avisa y no sobrescribe.</span></li>
+      </ul>
+    </div>
+    <div class="shot" style="--ratio: 660 / 520;"><img src="img/campana.jpg" alt="Editor de campañas con vista previa" /></div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Publicación">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Publicación</p><h2>Una campaña <br />en muchas pantallas</h2></div>
+      <ul class="points">
+        <li><span><b>Elige una, varias o todas</b> las pantallas del proyecto y publica en un paso.</span></li>
+        <li><span><b>Cada pantalla confirma.</b> Se enciende en el panel cuando ya tiene la nueva versión.</span></li>
+        <li><span><b>¿Está sin conexión?</b> Recibe la campaña cuando se reconecta.</span></li>
+        <li><span><b>Horizontal o vertical:</b> cada pantalla tiene su resolución y su ajuste de imagen.</span></li>
+        <li><span><b>Revisión cada minuto:</b> la pantalla consulta cada 60 segundos y luego descarga los archivos.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 640 / 262;"><img src="img/publicar.jpg" alt="Pantallas elegidas para publicar una campaña" /></div>
+      <div class="shot" style="--ratio: 600 / 262;"><img src="img/proyecto.jpg" alt="Pantallas de un proyecto y la campaña que le toca a cada una" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Horarios">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Horarios</p><h2>El contenido correcto <br />a la hora correcta</h2></div>
+      <ul class="points">
+        <li><span><b>Por días, horas y fechas.</b> Desayunos en la mañana, promoción en la tarde, temporada en diciembre.</span></li>
+        <li><span><b>La campaña habitual vuelve sola</b> cuando termina el horario.</span></li>
+        <li><span><b>Zona horaria por proyecto,</b> sin importar desde dónde se administre.</span></li>
+        <li><span><b>Avisa si dos horarios coinciden</b> y te dice cuál se verá.</span></li>
+        <li><span><b>Los próximos siete días</b> de cada pantalla, a la vista.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 640 / 284;"><img src="img/semana.jpg" alt="Horarios de una pantalla en los próximos siete días" /></div>
+      <div class="shot" style="--ratio: 600 / 290;"><img src="img/horario-dialogo.jpg" alt="Programación de una campaña por días y horas" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Estado y avisos">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Monitoreo</p><h2>Sabes qué pantalla <br />necesita atención</h2></div>
+      <ul class="points">
+        <li><span><b>Estado de conexión</b> de cada pantalla y cuántas estuvieron en línea, hora por hora, en los últimos 7 días.</span></li>
+        <li><span><b>Filtro «Necesitan atención»</b> para ir directo a lo que hay que revisar.</span></li>
+        <li><span><b>Aviso por correo</b> cuando una pantalla lleva 15 minutos sin conexión y cuando regresa.</span></li>
+        <li><span><b>Respeta tu horario:</b> no avisa si apagas las pantallas al cerrar.</span></li>
+        <li><span><b>Vigencia:</b> correo a 15 y a 3 días de que termine la de tus pantallas.</span></li>
+      </ul>
+    </div>
+    <div class="shots">
+      <div class="shot" style="--ratio: 640 / 283;"><img src="img/pantallas.jpg" alt="Lista de pantallas con su estado" /></div>
+      <div class="shot" style="--ratio: 600 / 336;"><img src="img/avisos.jpg" alt="Horario de los avisos por correo" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark" data-title="El reproductor">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">OLLIN DS · reproductor para Windows</p><h2>Sigue reproduciendo <br />aunque se caiga internet</h2></div>
+      <ul class="points">
+        <li><span><b>Contenido en el equipo.</b> Los archivos se descargan y se reproducen desde ahí.</span></li>
+        <li><span><b>Descarga verificada.</b> Cada archivo se comprueba con <span style="white-space: nowrap;">SHA-256</span> y la campaña cambia solo cuando está completa.</span></li>
+        <li><span><b>Si algo falla, no se interrumpe:</b> conserva la última campaña válida y lo intenta de nuevo.</span></li>
+        <li><span><b>Imágenes y videos,</b> en horizontal o vertical y con la resolución que configures.</span></li>
+        <li><span><b>Arranca con Windows</b> al iniciar sesión, sin que nadie lo abra.</span></li>
+      </ul>
+    </div>
+    <div class="stack" style="gap: 14px;">
+      <div class="shot shot--plain" style="--ratio: 16 / 9;"><img src="img/reproductor-menu.jpg" alt="OLLIN DS reproduciendo un menú" /></div>
+      <div class="cols" style="--cols: 1fr 1fr; --cols-mobile: 1fr 1fr; --gap: 14px;">
+        <div class="shot shot--plain" style="--ratio: 16 / 9;"><img src="img/reproductor-video.jpg" alt="OLLIN DS reproduciendo un video" /></div>
+        <div class="shot shot--plain" style="--ratio: 16 / 9;"><img src="img/reproductor-pan.jpg" alt="OLLIN DS reproduciendo una imagen" /></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="LX Vision">
+  <div class="split">
+    <div class="stack">
+      <div><p class="eyebrow">Integraciones · LX Vision</p><h2>Una pantalla que <br />reacciona a las personas</h2></div>
+      <ul class="points">
+        <li><span><b>Alguien se acerca</b> a la cámara y la pantalla cambia a la campaña que elegiste.</span></li>
+        <li><span><b>Cuando se va,</b> vuelve la campaña habitual.</span></li>
+        <li><span><b>Tú pones la regla:</b> cuántas personas, cuántos segundos y cuánto esperar antes de repetir.</span></li>
+        <li><span><b>Decide en el equipo,</b> sin depender de la nube. La regla se define en el panel, se descarga y se instala en la pantalla.</span></li>
+        <li><span><b>Privacidad:</b> no se envían a la nube imágenes, recortes faciales ni plantillas biométricas.</span></li>
+      </ul>
+    </div>
+    <div class="shot" style="--ratio: 588 / 511;"><img src="img/personas.jpg" alt="Regla de reacción a personas" /></div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark" data-title="Fácil de usar">
+  <div class="split split--media-wide">
+    <div class="stack">
+      <div><p class="eyebrow">Fácil de usar</p><h2>Del primer archivo <br />a la primera pantalla</h2></div>
+      <ul class="points">
+        <li><span><b>Guía de primeros pasos:</b> proyecto, pantalla, contenido y campaña, en orden.</span></li>
+        <li><span><b>El mismo panel en el celular,</b> con las secciones en una barra inferior.</span></li>
+        <li><span><b>Cada pantalla con su miniatura:</b> ves qué campaña le toca de un vistazo.</span></li>
+        <li><span><b>Interfaz en español,</b> con avisos que explican qué va a pasar antes de publicar.</span></li>
+      </ul>
+    </div>
+    <div class="cols" style="--cols: 1.5fr .8fr .8fr; --cols-mobile: 1fr 1fr; --align: end;">
+      <div class="shot wide" style="--ratio: 560 / 350;  align-self: center;"><img src="img/proyecto-resumen.jpg" alt="Resumen de un proyecto" /></div>
+      <div class="phone"><img src="img/movil-proyecto.jpg" alt="Pantallas de un proyecto en el celular" /></div>
+      <div class="phone" style="margin-bottom: 40px;"><img src="img/movil-campana.jpg" alt="Editor de campañas en el celular" /></div>
+    </div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Roles y seguridad">
+  <p class="eyebrow">Equipo y seguridad</p>
+  <h2>Cada quien ve lo que le toca</h2>
+  <div class="split split--text-wide" style="margin-top: 30px; align-items: start;">
+    <table class="matrix">
+      <thead><tr><th>Permiso</th><th>Admin.</th><th>Editor</th><th>Operador</th><th>Visualizador</th></tr></thead>
+      <tbody>
+        <tr><td>Ver proyectos y estado de pantallas</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td><td class="yes">✓</td></tr>
+        <tr><td>Crear y editar proyectos</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Subir contenido y armar campañas</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Publicar y programar horarios</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Conectar pantallas y revocar su acceso</td><td class="yes">✓</td><td class="yes">✓</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Usuarios y roles</td><td class="yes">✓</td><td class="partial">Consulta</td><td class="no">—</td><td class="no">—</td></tr>
+        <tr><td>Recibir avisos por correo</td><td class="yes">✓</td><td class="partial">Opcional</td><td class="partial">Opcional</td><td class="partial">Opcional</td></tr>
+      </tbody>
+    </table>
+    <ul class="points" style="margin-top: 0; gap: 18px;">
+      <li><span><b>Base de datos por cliente:</b> la información de cada cuenta vive separada de las demás.</span></li>
+      <li><span><b>Una clave por pantalla,</b> que se puede revocar sin afectar a las otras.</span></li>
+      <li><span><b>Código de un solo uso</b> para conectar cada equipo, con vencimiento.</span></li>
+      <li><span><b>Límite de intentos</b> al iniciar sesión y recuperación de contraseña por correo.</span></li>
+    </ul>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark" data-title="Para integradores">
+  <p class="eyebrow">Para integradores</p>
+  <h2>Una base sólida para <br />implementar con tus clientes</h2>
+  <div class="grid grid--3" style="margin-top: 34px;">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3ZM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><h3>Multi-cliente</h3><p>Varios clientes en una misma instalación, cada uno con su propia base de datos, usuarios y pantallas.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v6H4zM4 14h16v6H4zM8 7h.01M8 17h.01"/></svg></div><h3>Panel de plataforma</h3><p>Da de alta clientes, define su espacio y la vigencia de sus pantallas, o suspende una cuenta sin borrar nada.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div><h3>API REST</h3><p>El panel trabaja sobre una API propia con permisos por usuario y credenciales separadas para cada equipo.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3v6M15 3v6M6 9h12v3a6 6 0 0 1-12 0zM12 18v3"/></svg></div><h3>Plugins en la pantalla</h3><p>OLLIN DS detecta plugins externos, muestra su configuración y los ejecuta junto con la reproducción.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg></div><h3>API local</h3><p>Otro programa en el mismo equipo puede activar una campaña alterna y regresar a la principal, con token.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 13l9 5 9-5M3 18l9 5 9-5"/></svg></div><h3>Despliegue con Docker</h3><p>React, FastAPI y PostgreSQL. El panel y sus servicios se instalan con Docker Compose.</p></div>
+  </div>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide" data-title="Implementación">
+  <p class="eyebrow">Implementación</p>
+  <h2>Cómo arrancamos</h2>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Cuenta</h3><p>Creamos tu cuenta y un proyecto por cada marca o sucursal, con su zona horaria.</p></div>
+    <div class="step"><div class="n">2</div><h3>Pantallas</h3><p>Instalamos OLLIN DS en cada equipo Windows y lo conectamos con su código.</p></div>
+    <div class="step"><div class="n">3</div><h3>Contenido</h3><p>Subimos tus imágenes y videos en el formato de cada pantalla.</p></div>
+    <div class="step"><div class="n">4</div><h3>Campañas</h3><p>Armamos las campañas, las publicamos y programamos sus horarios.</p></div>
+    <div class="step"><div class="n">5</div><h3>Equipo</h3><p>Creamos los usuarios con su rol y activamos los avisos por correo.</p></div>
+  </div>
+  <p class="lead" style="margin-top: 36px; max-width: 900px;">Se puede empezar con una sola pantalla y sumar las demás después. LX Vision se agrega solo donde haya una cámara y convenga usarla.</p>
+  <div class="slide-footer"><span>Ollin DX by Solidify</span><span class="num"></span></div>
+</section>
+
+<section class="slide slide--dark slide--center" data-title="Agenda una demo">
+  <div class="brand brand--lg"><img src="img/ollin-mark.svg" alt="" /><span class="word">Ollin DX</span><span class="by">by Solidify</span></div>
+  <h2 class="display" style="margin-top: 34px; max-width: 860px;">Agenda una demostración con <span class="grad-text">tu propio contenido.</span></h2>
+  <p class="lead" style="font-size: 20px; max-width: 760px;">Te mostramos Ollin DX funcionando con tus imágenes, tus horarios y una pantalla de verdad.</p>
+  <div class="chips" style="margin-top: 40px;"><span class="chip" style="font-size: 16px; padding: 10px 18px;">solidify.com.mx</span></div>
+  <p class="note note--corner">Las capturas de esta presentación usan datos ficticios y pantallas simuladas.</p>
+</section>
+
+</body>
+</html>
